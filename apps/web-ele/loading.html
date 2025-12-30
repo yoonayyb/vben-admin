@@ -1,0 +1,125 @@
+<style data-app-loading="inject-css">
+  @keyframes float-tilt {
+    from {
+      transform: rotate(14deg) translateY(0);
+    }
+
+    to {
+      transform: rotate(28deg) translateY(-8px);
+    }
+  }
+
+  @keyframes shadow-pulse {
+    from {
+      opacity: 0.9;
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    to {
+      opacity: 0.7;
+      transform: translateX(-50%) scaleX(0.85);
+    }
+  }
+
+  html {
+    line-height: 1.15;
+  }
+
+  /* 全屏居中容器 */
+  .loading {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    pointer-events: none;
+    background-color: #0b0b0c; /* 深色背景，接近截图 */
+  }
+
+  .loading.hidden {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(8px) scale(0.995);
+    transition:
+      opacity 0.45s ease,
+      transform 0.45s ease,
+      visibility 0.45s;
+  }
+
+  /* Logo 区域 */
+  .logo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+  }
+
+  /* 黄色倾斜方块 */
+  .logo .square {
+    display: block;
+    width: 56px;
+    height: 56px;
+    background: #f04075; /* 黄色 */
+    border-radius: 6px;
+    box-shadow:
+      0 10px 20px rgb(0 0 0 / 45%),
+      inset 0 2px 0 rgb(255 255 255 / 6%);
+    transform: rotate(20deg);
+    animation: float-tilt 1.6s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  /* 方块下方的扁椭圆阴影 */
+  .logo .oval {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    width: 72px;
+    height: 8px;
+    pointer-events: none;
+    background: rgb(0 0 0 / 45%);
+    border-radius: 50%;
+    opacity: 0.9;
+    filter: blur(2px);
+    transform: translateX(-50%);
+    animation: shadow-pulse 1.6s ease-in-out infinite alternate;
+  }
+
+  .title {
+    margin-top: 8px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.2px;
+    pointer-events: none;
+  }
+
+  /* 浅色主题支持（若需要） */
+  .light .loading {
+    color: #111;
+    background: #f4f7f9;
+  }
+
+  .light .logo .square {
+    background: #f0404f;
+  }
+
+  .light .title {
+    color: #111;
+  }
+</style>
+
+<div class="loading" id="__app-loading__" role="status" aria-live="polite">
+  <div class="logo" aria-hidden="true">
+    <span class="square" aria-hidden="true"></span>
+    <span class="oval" aria-hidden="true"></span>
+  </div>
+
+  <div class="title"><%= VITE_APP_TITLE %></div>
+</div>

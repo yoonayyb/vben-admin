@@ -1,0 +1,18 @@
+{
+  "auth": {
+    "codeLogin": "Code Login",
+    "forgetPassword": "Forget Password",
+    "login": "Login",
+    "profile": "Profile",
+    "qrcodeLogin": "Qr Code Login",
+    "register": "Register"
+  },
+  "dashboard": {
+    "analytics": "Analytics",
+    "title": "Dashboard",
+    "workspace": "Workspace"
+  },
+  "news": {
+    "title": "news"
+  }
+}
