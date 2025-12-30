@@ -24,7 +24,7 @@ const mockData: NewsItem[] = [
     id: 3,
     title: '维护通知：计划停机',
     body: '第三条示例新闻内容，说明维护安排。',
-    date: '2025-03-10',
+    date: '2025-03-11',
   },
 ];
 
